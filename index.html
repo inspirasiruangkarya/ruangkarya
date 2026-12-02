@@ -1,0 +1,2382 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="PT. Inspirasi Ruang Karya - Event Organizer, Brand Activation, Creative Production and Digital Creative Solutions.">
+<title>INSPIRASI RUANG KARYA | Creative Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#080808;
+  --dark:#101010;
+  --dark2:#181818;
+  --white:#f5f5f2;
+  --muted:#999;
+  --accent:#e8a04a;
+  --line:rgba(255,255,255,.12);
+  --font:'DM Sans',sans-serif;
+  --heading:'Manrope',sans-serif;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:var(--font);
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+::selection {
+  background:var(--accent);
+  color:#000;
+}
+
+.container {
+  width:min(1200px,88%);
+  margin:auto;
+}
+
+.section {
+  padding:115px 0;
+}
+
+.section-label {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.section-label:before {
+  content:"";
+  width:30px;
+  height:1px;
+  background:var(--accent);
+}
+
+.section-title {
+  font:800 clamp(38px,5.5vw,72px)/1.08 var(--heading);
+  letter-spacing:-3px;
+}
+
+.section-description {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:15px;
+}
+
+.accent {
+  color:var(--accent);
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:25px;
+  padding:16px 23px;
+  background:var(--accent);
+  color:#080808;
+  font-weight:800;
+  font-size:12px;
+  border:1px solid var(--accent);
+  transition:all .7s cubic-bezier(.22,1,.36,1);
+}
+
+.btn:hover {
+  background:transparent;
+  color:var(--accent);
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  background:transparent;
+  color:white;
+  border-color:#555;
+}
+
+.btn-outline:hover {
+  background:white;
+  color:#080808;
+}
+
+/* PRELOADER */
+
+.preloader {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#080808;
+  display:grid;
+  place-items:center;
+  transition:opacity 1.2s ease,visibility 1.2s ease;
+}
+
+.preloader.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.loader-content {
+  text-align:center;
+}
+
+.loader-logo {
+  font:800 30px var(--heading);
+  letter-spacing:8px;
+}
+
+.loader-line {
+  width:180px;
+  height:2px;
+  background:#333;
+  margin:22px auto;
+  overflow:hidden;
+}
+
+.loader-line span {
+  display:block;
+  width:40%;
+  height:100%;
+  background:var(--accent);
+  animation:loading 2.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+  0% {transform:translateX(-100%)}
+  100% {transform:translateX(350%)}
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(22px);
+  transition:
+    opacity 1.4s cubic-bezier(.22,1,.36,1),
+    transform 1.4s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* HEADER */
+
+.topline {
+  background:#111;
+  border-bottom:1px solid var(--line);
+  padding:10px 6%;
+  display:flex;
+  justify-content:space-between;
+  color:#999;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.header {
+  height:85px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(8,8,8,.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  transition:height .8s ease,background .8s ease;
+}
+
+.header.scrolled {
+  height:70px;
+  background:rgba(8,8,8,.98);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand img {
+  width:47px;
+  height:47px;
+  object-fit:contain;
+}
+
+.brand-name {
+  font:800 13px var(--heading);
+  letter-spacing:2px;
+}
+
+.brand-name small {
+  display:block;
+  color:var(--accent);
+  font:600 8px var(--font);
+  letter-spacing:3px;
+  margin-top:5px;
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.nav a {
+  font-size:11px;
+  letter-spacing:1px;
+  color:#bbb;
+  transition:color .6s ease;
+}
+
+.nav a:hover {
+  color:var(--accent);
+}
+
+.nav .nav-contact {
+  border:1px solid var(--accent);
+  color:var(--accent);
+  padding:12px 17px;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:27px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:750px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,#080808 5%,rgba(8,8,8,.94) 43%,rgba(8,8,8,.35)),
+    url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#080808,transparent 35%);
+  pointer-events:none;
+}
+
+.hero-grid {
+  position:absolute;
+  inset:0;
+  opacity:.13;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:65px 65px;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:850px;
+  padding:100px 0;
+}
+
+.hero-tag {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+
+.hero h1 {
+  font:800 clamp(54px,8.5vw,112px)/.98 var(--heading);
+  letter-spacing:-6px;
+  margin:35px 0;
+}
+
+.hero h1 span {
+  display:block;
+  color:var(--accent);
+}
+
+.hero-description {
+  max-width:520px;
+  color:#c2c2c2;
+  font-size:16px;
+  line-height:1.9;
+}
+
+.hero-actions {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+
+.hero-bottom {
+  margin-top:100px;
+  display:flex;
+  justify-content:space-between;
+  max-width:700px;
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.hero-number {
+  position:absolute;
+  right:7%;
+  bottom:100px;
+  z-index:2;
+  font:800 150px var(--heading);
+  color:rgba(255,255,255,.07);
+}
+
+/* MARQUEE */
+
+.marquee {
+  background:var(--accent);
+  color:#080808;
+  padding:19px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.marquee-track {
+  display:flex;
+  width:max-content;
+  animation:marquee 90s linear infinite;
+}
+
+.marquee span {
+  padding:0 35px;
+  font:800 13px var(--heading);
+  letter-spacing:3px;
+}
+
+@keyframes marquee {
+  to {transform:translateX(-50%)}
+}
+
+/* ABOUT */
+
+.about {
+  background:var(--white);
+  color:#111;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+}
+
+.about-visual {
+  min-height:540px;
+  position:relative;
+}
+
+.about-image {
+  position:absolute;
+  inset:0 35px 35px 0;
+  background:
+    linear-gradient(0deg,#0008,transparent),
+    url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85') center/cover;
+  transition:transform 1.5s ease;
+}
+
+.about-visual:hover .about-image {
+  transform:scale(1.025);
+}
+
+.about-frame {
+  position:absolute;
+  inset:30px 0 0 30px;
+  border:1px solid #a66b24;
+  pointer-events:none;
+}
+
+.about-badge {
+  position:absolute;
+  bottom:0;
+  right:0;
+  background:#111;
+  color:white;
+  padding:28px;
+}
+
+.about-badge strong {
+  display:block;
+  color:var(--accent);
+  font:800 42px var(--heading);
+}
+
+.about-badge span {
+  font-size:11px;
+}
+
+.about .section-label {
+  color:#a66b24;
+}
+
+.about-content .section-title {
+  margin-bottom:28px;
+}
+
+.about-content p {
+  color:#666;
+  line-height:2;
+  font-size:15px;
+  margin-bottom:20px;
+}
+
+.about-values {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+
+.about-value {
+  border-top:1px solid #ccc;
+  padding-top:15px;
+}
+
+.about-value strong {
+  display:block;
+  font:700 14px var(--heading);
+}
+
+.about-value span {
+  font-size:11px;
+  color:#777;
+}
+
+/* SERVICES */
+
+.services {
+  background:#101010;
+}
+
+.services-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:50px;
+  align-items:end;
+  margin-bottom:60px;
+}
+
+.services-heading .section-description {
+  max-width:400px;
+}
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.service-card {
+  min-height:330px;
+  padding:32px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#1c1c1c,#111);
+  transition:
+    transform .9s cubic-bezier(.22,1,.36,1),
+    border-color .9s ease;
+}
+
+.service-card:hover {
+  border-color:var(--accent);
+  transform:translateY(-5px);
+}
+
+.service-number {
+  font-size:11px;
+  color:var(--accent);
+  letter-spacing:2px;
+}
+
+.service-icon {
+  font-size:38px;
+  margin:45px 0 25px;
+}
+
+.service-card h3 {
+  font:700 23px var(--heading);
+  margin-bottom:15px;
+}
+
+.service-card p {
+  color:#999;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.service-card a {
+  display:inline-block;
+  color:var(--accent);
+  font-size:11px;
+  margin-top:25px;
+  font-weight:700;
+}
+
+/* SHOWREEL */
+
+.showreel {
+  background:#090909;
+  padding:110px 0;
+  overflow:hidden;
+}
+
+.showreel-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.showreel h2 {
+  font:800 clamp(55px,8vw,100px)/.95 var(--heading);
+  letter-spacing:-6px;
+}
+
+.showreel h2 span {
+  color:var(--accent);
+}
+
+.showreel p {
+  color:#aaa;
+  line-height:1.9;
+  max-width:450px;
+  margin-top:25px;
+}
+
+.orbit {
+  height:400px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.orbit-ring {
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid #555;
+  border-radius:50%;
+  animation:rotate 110s linear infinite;
+}
+
+.orbit-ring:before {
+  content:"";
+  position:absolute;
+  top:30px;
+  left:35px;
+  width:12px;
+  height:12px;
+  background:var(--accent);
+  border-radius:50%;
+}
+
+.orbit-ring.two {
+  width:220px;
+  height:220px;
+  animation-direction:reverse;
+  animation-duration:130s;
+  border-color:#8d682f;
+}
+
+.orbit-core {
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#b77b34,#171717);
+  box-shadow:0 0 80px #bd803344;
+  font:800 34px var(--heading);
+}
+
+@keyframes rotate {
+  to {transform:rotate(360deg)}
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  background:#efefec;
+  color:#111;
+}
+
+.portfolio .section-label {
+  color:#a66b24;
+}
+
+.portfolio-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:45px;
+}
+
+.portfolio-heading .section-description {
+  max-width:350px;
+}
+
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.filter-btn {
+  padding:11px 17px;
+  border:1px solid #bbb;
+  background:transparent;
+  color:#111;
+  font-size:11px;
+  transition:all .65s cubic-bezier(.22,1,.36,1);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background:#111;
+  color:white;
+  border-color:#111;
+}
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.project-card {
+  background:white;
+  overflow:hidden;
+  cursor:pointer;
+  transition:
+    transform .9s cubic-bezier(.22,1,.36,1),
+    box-shadow .9s ease;
+}
+
+.project-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px #0002;
+}
+
+.project-card.hide {
+  display:none;
+}
+
+.project-image {
+  height:310px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  transition:transform 1.5s cubic-bezier(.22,1,.36,1);
+}
+
+.project-card:hover .project-image {
+  transform:scale(1.035);
+}
+
+.project-image:after {
+  content:"VIEW PROJECT ↗";
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  color:white;
+  font-size:10px;
+  letter-spacing:2px;
+  background:#111;
+  padding:12px;
+}
+
+.project-info {
+  padding:25px;
+}
+
+.project-category {
+  color:#a66b24;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.project-info h3 {
+  font:700 21px var(--heading);
+  margin:12px 0;
+}
+
+.project-info p {
+  color:#777;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* CLIENTS */
+
+.clients {
+  background:#141414;
+}
+
+.client-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.client-heading .section-title {
+  font-size:clamp(35px,5vw,60px);
+}
+
+.client-grid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.client-logo {
+  min-height:125px;
+  background:#202020;
+  border:1px solid #333;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  transition:
+    transform .8s cubic-bezier(.22,1,.36,1),
+    border-color .8s ease;
+}
+
+.client-logo:hover {
+  border-color:var(--accent);
+  transform:translateY(-4px);
+}
+
+.client-logo img {
+  max-width:100%;
+  max-height:75px;
+  object-fit:contain;
+  filter:grayscale(1);
+  opacity:.75;
+  transition:
+    opacity 1s ease,
+    filter 1s ease,
+    transform 1s ease;
+}
+
+.client-logo:hover img {
+  filter:none;
+  opacity:1;
+  transform:scale(1.06);
+}
+
+/* PROCESS */
+
+.process {
+  background:var(--white);
+  color:#111;
+}
+
+.process .section-label {
+  color:#a66b24;
+}
+
+.process-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:55px;
+}
+
+.process-card {
+  padding:28px 20px;
+  border-top:2px solid #aaa;
+  background:#fff;
+  transition:transform .8s ease,border-color .8s ease;
+}
+
+.process-card:hover {
+  border-color:#a66b24;
+  transform:translateY(-5px);
+}
+
+.process-card span {
+  color:#a66b24;
+  font-size:12px;
+  font-weight:800;
+}
+
+.process-card h3 {
+  font:700 20px var(--heading);
+  margin:25px 0 12px;
+}
+
+.process-card p {
+  color:#777;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* WHY IRK */
+
+.why {
+  background:#0b0b0b;
+}
+
+.why-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.why-image {
+  height:550px;
+  background:
+    linear-gradient(0deg,#0007,transparent),
+    url(team.jpg) center/cover;
+}
+
+.why-list {
+  margin-top:35px;
+}
+
+.why-item {
+  display:flex;
+  gap:20px;
+  padding:23px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.why-item span {
+  color:var(--accent);
+  font-size:13px;
+}
+
+.why-item h3 {
+  font:700 17px var(--heading);
+  margin-bottom:8px;
+}
+
+.why-item p {
+  color:#999;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  background:#171717;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:75px;
+}
+
+.contact-info h2 {
+  font:800 clamp(45px,6vw,75px)/1 var(--heading);
+  letter-spacing:-4px;
+  margin-bottom:25px;
+}
+
+.contact-info p {
+  color:#aaa;
+  line-height:1.9;
+  max-width:450px;
+}
+
+.contact-detail {
+  margin-top:40px;
+  display:grid;
+  gap:22px;
+}
+
+.contact-detail div {
+  border-bottom:1px solid var(--line);
+  padding-bottom:15px;
+}
+
+.contact-detail small {
+  display:block;
+  color:var(--accent);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:9px;
+}
+
+.contact-detail strong {
+  font-size:14px;
+  font-weight:500;
+}
+
+.contact-form {
+  background:#f3f3ef;
+  color:#111;
+  padding:35px;
+}
+
+.contact-form h3 {
+  font:800 27px var(--heading);
+  margin-bottom:25px;
+}
+
+.form-group {
+  margin-bottom:18px;
+}
+
+.form-group label {
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  background:white;
+  color:#111;
+  outline:none;
+  font-size:13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color:#b77b34;
+}
+
+.form-group textarea {
+  min-height:110px;
+  resize:vertical;
+}
+
+.contact-form button {
+  width:100%;
+}
+
+/* FOOTER */
+
+.footer {
+  background:#050505;
+  padding:60px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:60px;
+  padding-bottom:50px;
+}
+
+.footer-logo {
+  font:800 24px var(--heading);
+  letter-spacing:3px;
+}
+
+.footer p {
+  color:#888;
+  font-size:12px;
+  line-height:1.9;
+  margin-top:17px;
+  max-width:350px;
+}
+
+.footer h4 {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.footer-links {
+  display:grid;
+  gap:13px;
+}
+
+.footer-links a {
+  font-size:12px;
+  color:#999;
+  transition:color .6s ease;
+}
+
+.footer-links a:hover {
+  color:var(--accent);
+}
+
+.footer-bottom {
+  border-top:1px solid var(--line);
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#777;
+  font-size:10px;
+}
+
+/* WHATSAPP */
+
+.wa-float {
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:900;
+  background:var(--accent);
+  color:#111;
+  padding:15px 20px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 8px 30px #0005;
+  transition:transform .7s ease;
+}
+
+.wa-float:hover {
+  transform:translateY(-4px);
+}
+
+/* PROJECT MODAL */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  background:#000e;
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+.modal.open {
+  display:grid;
+}
+
+.modal-content {
+  max-width:650px;
+  width:100%;
+  background:#171717;
+  padding:35px;
+  border:1px solid #444;
+  position:relative;
+}
+
+.modal-close {
+  position:absolute;
+  right:15px;
+  top:15px;
+  background:#333;
+  color:white;
+  border:0;
+  padding:10px 15px;
+}
+
+.modal-content h3 {
+  font:800 30px var(--heading);
+  margin:20px 0;
+}
+
+.modal-content p {
+  color:#aaa;
+  line-height:1.9;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .about-grid,
+  .showreel-grid,
+  .why-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+    gap:45px;
+  }
+
+  .service-grid,
+  .project-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .client-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .process-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .services-heading,
+  .portfolio-heading {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .hero-number {
+    font-size:90px;
+  }
+}
+
+@media(max-width:650px) {
+  .topline {
+    font-size:8px;
+  }
+
+  .header {
+    height:70px;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .nav {
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#111;
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:25px;
+    border-bottom:1px solid #444;
+  }
+
+  .nav.open {
+    display:flex;
+  }
+
+  .hero {
+    min-height:700px;
+    background-position:60% center;
+  }
+
+  .hero h1 {
+    letter-spacing:-3px;
+    font-size:58px;
+  }
+
+  .hero-description {
+    font-size:14px;
+  }
+
+  .hero-bottom {
+    margin-top:65px;
+    font-size:8px;
+  }
+
+  .section {
+    padding:80px 0;
+  }
+
+  .about-visual {
+    min-height:370px;
+  }
+
+  .service-grid,
+  .project-grid,
+  .process-grid {
+    grid-template-columns:1fr;
+  }
+
+  .service-card {
+    min-height:290px;
+  }
+
+  .project-image {
+    height:270px;
+  }
+
+  .showreel h2 {
+    letter-spacing:-3px;
+  }
+
+  .orbit {
+    height:330px;
+  }
+
+  .orbit-ring {
+    width:250px;
+    height:250px;
+  }
+
+  .orbit-ring.two {
+    width:190px;
+    height:190px;
+  }
+
+  .orbit-core {
+    width:120px;
+    height:120px;
+  }
+
+  .why-image {
+    height:350px;
+  }
+
+  .contact-form {
+    padding:25px;
+  }
+
+  .client-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .footer-bottom {
+    flex-direction:column;
+  }
+
+  .wa-float {
+    right:13px;
+    bottom:13px;
+    padding:13px 17px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+
+/* FINAL VISUAL REFINEMENTS: BLACK THEME, IRK PNG BRANDING & SLOWER MOTION */
+:root {
+  --black:#050505;
+  --dark:#090909;
+  --dark2:#101010;
+  --white:#f5f5f2;
+  --muted:#a2a2a2;
+  --accent:#d6a65d;
+}
+html, body, main, section, .section,
+.about, .services, .showreel, .portfolio, .clients,
+.process, .why, .contact, .footer {
+  background-color:#050505 !important;
+  color:#f5f5f2;
+}
+.topline, .header, .header.scrolled { background:#050505 !important; }
+.hero { background-color:#050505 !important; }
+.marquee { background:#d6a65d !important; color:#080808 !important; }
+
+/* Semua elemen logo IRK menggunakan satu file PNG */
+.loader-logo { display:flex; justify-content:center; align-items:center; }
+.loader-logo img { width:180px; max-height:90px; object-fit:contain; }
+.brand img { width:54px; height:54px; object-fit:contain; }
+.about-badge { display:flex; flex-direction:column; align-items:flex-start; gap:9px; background:#111 !important; }
+.about-logo { display:block; width:105px; height:58px; object-fit:contain; }
+.orbit-core { background:#111 !important; border:1px solid rgba(214,166,93,.65); box-shadow:0 0 55px rgba(214,166,93,.14); }
+.orbit-core img { width:76%; height:76%; object-fit:contain; }
+.footer-logo img { display:block; width:155px; max-height:75px; object-fit:contain; }
+
+/* Konten yang sebelumnya terang diselaraskan ke tema hitam */
+.about-content p, .section-description { color:#aaa !important; }
+.about .section-label, .portfolio .section-label, .process .section-label { color:var(--accent) !important; }
+.about-value { border-color:#333 !important; }
+.about-value strong, .portfolio .section-title, .process .section-title { color:#f5f5f2; }
+.about-value span, .portfolio .section-description, .process .section-description { color:#999 !important; }
+.portfolio .filter-btn { color:#ddd; border-color:#444; background:#101010; }
+.portfolio .filter-btn.active, .portfolio .filter-btn:hover { background:var(--accent); color:#080808; border-color:var(--accent); }
+.project-card { background:#101010 !important; border:1px solid #242424; }
+.project-info h3 { color:#f5f5f2; }
+.project-info p { color:#999 !important; }
+.process-card { background:#101010 !important; border-color:#333; }
+.process-card h3 { color:#f5f5f2; }
+.process-card p { color:#999 !important; }
+.contact-form { background:#101010 !important; color:#f5f5f2 !important; border:1px solid #292929; }
+.contact-form h3, .form-group label { color:#f5f5f2; }
+.form-group input, .form-group select, .form-group textarea { background:#080808 !important; color:#f5f5f2 !important; border-color:#383838 !important; }
+.form-group input::placeholder, .form-group textarea::placeholder { color:#777; }
+.modal-content { background:#101010 !important; }
+
+/* Logo partner satu warna emas lembut yang konsisten dengan identitas website */
+.client-logo { background:#101010 !important; border-color:#292929 !important; }
+.client-logo img {
+  filter:grayscale(1) sepia(1) saturate(1.65) hue-rotate(350deg) brightness(1.08) !important;
+  opacity:.82;
+  transition:opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease;
+}
+.client-logo:hover img {
+  filter:grayscale(1) sepia(1) saturate(1.65) hue-rotate(350deg) brightness(1.25) !important;
+  opacity:1;
+  transform:scale(1.06);
+}
+
+/* Gerakan dibuat lebih tenang dan lambat */
+.marquee-track { animation-duration:90s !important; }
+.orbit-ring { animation-duration:110s !important; }
+.orbit-ring.two { animation-duration:130s !important; }
+.reveal { transition-duration:1.8s !important; }
+.service-card, .project-card, .client-logo, .process-card { transition-duration:1.2s !important; }
+
+@media (max-width:650px) {
+  .loader-logo img { width:145px; }
+  .about-logo { width:88px; }
+  .footer-logo img { width:140px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="loader-content">
+    <div class="loader-logo"><img src="irkputih.png" alt="Logo Inspirasi Ruang Karya"></div>
+    <div class="loader-line"><span></span></div>
+    <small>INSPIRATION INTO EXPERIENCE</small>
+  </div>
+</div>
+
+<!-- TOPLINE -->
+<div class="topline">
+  <span>INSPIRASI RUANG KARYA</span>
+  <span>EVENT ORGANIZER · CREATIVE SOLUTION</span>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+
+  <a href="#home" class="brand">
+    <img src="Tombol Putih.png"
+         alt="Logo IRK"
+         onerror="this.style.display='none'">
+
+    <div class="brand-name">
+      INSPIRASI RUANG KARYA
+      <small>CREATIVE EXPERIENCE</small>
+    </div>
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#services">EXPERTISE</a>
+    <a href="#portfolio">PORTFOLIO</a>
+    <a href="#clients">CLIENTS</a>
+    <a href="#contact" class="nav-contact">LET'S TALK ↗</a>
+  </nav>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-grid"></div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-tag">
+        IDEAS · CREATIVITY · EXECUTION
+      </div>
+
+      <h1>
+        WE CREATE
+        <span>EXPERIENCES.</span>
+        NOT JUST EVENTS.
+      </h1>
+
+      <p class="hero-description">
+        Kami adalah partner kreatif yang mengubah ide menjadi
+        pengalaman nyata. Menggabungkan strategi, kreativitas,
+        dan eksekusi profesional untuk menciptakan sesuatu
+        yang memiliki makna dan meninggalkan kesan.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn">
+          EXPLORE OUR WORK ↗
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+          DISCOVER IRK
+        </a>
+      </div>
+
+      <div class="hero-bottom">
+        <span>CREATIVE THINKING</span>
+        <span>PROFESSIONAL EXECUTION</span>
+        <span>ENDLESS POSSIBILITIES</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-number">01</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>EVENT MANAGEMENT ✳</span>
+    <span>CREATIVE PRODUCTION ✳</span>
+    <span>BRAND ACTIVATION ✳</span>
+    <span>EXPERIENCE DESIGN ✳</span>
+    <span>DIGITAL CREATIVE ✳</span>
+    <span>EVENT MANAGEMENT ✳</span>
+    <span>CREATIVE PRODUCTION ✳</span>
+    <span>BRAND ACTIVATION ✳</span>
+    <span>EXPERIENCE DESIGN ✳</span>
+    <span>DIGITAL CREATIVE ✳</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+
+  <div class="container about-grid">
+
+    <div class="about-visual reveal">
+      <div class="about-image"></div>
+      <div class="about-frame"></div>
+
+      <div class="about-badge">
+        <img class="about-logo" src="irkputih.png" alt="Logo Inspirasi Ruang Karya">
+      </div>
+    </div>
+
+    <div class="about-content reveal">
+
+      <div class="section-label">WHO WE ARE</div>
+
+      <h2 class="section-title">
+        WE TURN
+        <span class="accent">IDEAS</span>
+        INTO REALITY.
+      </h2>
+
+      <p>
+        PT. Inspirasi Ruang Karya merupakan perusahaan yang
+        bergerak di bidang Event Organizer, Creative Production,
+        Brand Activation, dan berbagai solusi kreatif lainnya.
+      </p>
+
+      <p>
+        Kami percaya bahwa setiap ide memiliki potensi untuk
+        menjadi sesuatu yang luar biasa. Dengan pendekatan
+        strategis, kreativitas, kolaborasi, dan profesionalisme,
+        kami menghadirkan solusi yang relevan dengan kebutuhan
+        setiap brand, perusahaan, maupun organisasi.
+      </p>
+
+      <p>
+        Bagi kami, sebuah project bukan hanya tentang bagaimana
+        acara diselenggarakan, tetapi bagaimana sebuah ide
+        diwujudkan menjadi pengalaman yang berkesan.
+      </p>
+
+      <div class="about-values">
+
+        <div class="about-value">
+          <strong>Creativity</strong>
+          <span>Thinking Beyond Limits</span>
+        </div>
+
+        <div class="about-value">
+          <strong>Professionalism</strong>
+          <span>Excellence in Execution</span>
+        </div>
+
+        <div class="about-value">
+          <strong>Collaboration</strong>
+          <span>Creating Together</span>
+        </div>
+
+        <div class="about-value">
+          <strong>Innovation</strong>
+          <span>Always Moving Forward</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+
+  <div class="container">
+
+    <div class="services-heading reveal">
+      <div>
+        <div class="section-label">OUR EXPERTISE</div>
+
+        <h2 class="section-title">
+          WHAT WE
+          <span class="accent">CREATE.</span>
+        </h2>
+      </div>
+
+      <p class="section-description">
+        Berbagai layanan kreatif yang dirancang untuk
+        mendukung kebutuhan brand, perusahaan, dan
+        pengalaman audiens.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card reveal">
+        <span class="service-number">01 / EXPERIENCE</span>
+        <div class="service-icon">✳</div>
+        <h3>Event Organizer</h3>
+        <p>
+          Perencanaan dan pelaksanaan event secara
+          menyeluruh, mulai dari konsep, manajemen,
+          produksi, hingga evaluasi.
+        </p>
+        <a href="#contact">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">02 / BRAND</span>
+        <div class="service-icon">◈</div>
+        <h3>Brand Activation</h3>
+        <p>
+          Membangun interaksi antara brand dan audiens
+          melalui campaign, exhibition, roadshow,
+          dan experiential marketing.
+        </p>
+        <a href="#contact">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">03 / PRODUCTION</span>
+        <div class="service-icon">▣</div>
+        <h3>Creative Production</h3>
+        <p>
+          Produksi kreatif, stage design, booth,
+          multimedia, instalasi visual, dan kebutuhan
+          produksi event.
+        </p>
+        <a href="#contact">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">04 / VISUAL</span>
+        <div class="service-icon">◉</div>
+        <h3>Visual & Digital Creative</h3>
+        <p>
+          Pengembangan visual identity, desain grafis,
+          konten digital, website, dan kebutuhan
+          komunikasi visual.
+        </p>
+        <a href="#contact">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">05 / MEDIA</span>
+        <div class="service-icon">▤</div>
+        <h3>Documentation & Media</h3>
+        <p>
+          Photography, videography, aftermovie,
+          company profile, dan dokumentasi
+          profesional berbagai project.
+        </p>
+        <a href="#contact">EXPLORE SERVICE ↗</a>
+      </article>
+
+      <article class="service-card reveal">
+        <span class="service-number">06 / SOLUTION</span>
+        <div class="service-icon">✧</div>
+        <h3>Creative Business Solution</h3>
+        <p>
+          Solusi kreatif untuk kebutuhan komunikasi,
+          pengembangan program, strategi aktivasi,
+          dan kolaborasi bisnis.
+        </p>
+        <a href="#contact">EXPLORE SERVICE ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SHOWREEL -->
+<section class="showreel">
+
+  <div class="container showreel-grid">
+
+    <div class="reveal">
+
+      <div class="section-label">THE IRK EXPERIENCE</div>
+
+      <h2>
+        IDEAS
+        INTO
+        <span>IMPACT.</span>
+      </h2>
+
+      <p>
+        Kreativitas adalah awal dari setiap kemungkinan.
+        Kami menghubungkan ide, strategi, manusia,
+        dan pengalaman dalam satu proses yang terintegrasi.
+      </p>
+
+      <a href="#portfolio" class="btn" style="margin-top:30px">
+        SEE OUR PORTFOLIO ↗
+      </a>
+
+    </div>
+
+    <div class="orbit reveal">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring two"></div>
+      <div class="orbit-core"><img src="irkputih.png" alt="Logo Inspirasi Ruang Karya"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+
+  <div class="container">
+
+    <div class="portfolio-heading reveal">
+
+      <div>
+        <div class="section-label">SELECTED PROJECTS</div>
+
+        <h2 class="section-title">
+          OUR CREATIVE
+          <span class="accent">WORKS.</span>
+        </h2>
+      </div>
+
+      <p class="section-description">
+        Setiap project adalah cerita, tantangan,
+        dan kesempatan untuk menghasilkan
+        sesuatu yang berbeda.
+      </p>
+
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">ALL PROJECTS</button>
+      <button class="filter-btn" data-filter="event">EVENT</button>
+      <button class="filter-btn" data-filter="activation">ACTIVATION</button>
+      <button class="filter-btn" data-filter="production">PRODUCTION</button>
+      <button class="filter-btn" data-filter="creative">CREATIVE</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+      <article class="project-card reveal"
+        data-category="event"
+        data-title="Corporate Event"
+        data-description="Pengelolaan dan produksi event perusahaan, mulai dari perencanaan hingga pelaksanaan.">
+
+        <div class="project-image"
+          style="background-image:url(seminar.jpg)">
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">EVENT MANAGEMENT</span>
+          <h3>Corporate Event</h3>
+          <p>Creating memorable corporate experiences.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal"
+        data-category="activation"
+        data-title="Brand Activation"
+        data-description="Pengalaman interaktif untuk mempertemukan brand dengan target audiens.">
+
+        <div class="project-image"
+          style="background-image:url(bintang\ selling.jpg)">
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">BRAND ACTIVATION</span>
+          <h3>Brand Experience</h3>
+          <p>Connecting brands with their audiences.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal"
+        data-category="production"
+        data-title="Creative Production"
+        data-description="Produksi panggung, visual, booth, dan elemen teknis event.">
+
+        <div class="project-image"
+          style="background-image:url(loading\ ibox.jpg)">
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">CREATIVE PRODUCTION</span>
+          <h3>Stage & Production</h3>
+          <p>Bringing creative concepts to life.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal"
+        data-category="event"
+        data-title="Exhibition & Expo"
+        data-description="Penyelenggaraan pameran, exhibition, dan pengalaman pengunjung.">
+
+        <div class="project-image"
+          style="background-image:url(giias11.jpg)">
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">EXHIBITION</span>
+          <h3>Exhibition & Expo</h3>
+          <p>Building spaces for meaningful connections.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal"
+        data-category="creative"
+        data-title="Creative Campaign"
+        data-description="Pengembangan konsep kreatif dan materi komunikasi brand.">
+
+        <div class="project-image"
+          style="background-image:url(GD.JPG)">
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">CREATIVE CAMPAIGN</span>
+          <h3>Creative Campaign</h3>
+          <p>Creative communication with purpose.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal"
+        data-category="activation"
+        data-title="Community Activation"
+        data-description="Aktivasi komunitas dan interaksi yang membangun hubungan audiens.">
+
+        <div class="project-image"
+          style="background-image:url(comunity\ .jpg)">
+        </div>
+
+        <div class="project-info">
+          <span class="project-category">COMMUNITY</span>
+          <h3>Community Activation</h3>
+          <p>Creating engagement through experiences.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+      <span style="font-size:11px;color:#777;letter-spacing:2px">
+        MORE CREATIVE PROJECTS COMING SOON
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="section clients" id="clients">
+
+  <div class="container">
+
+    <div class="client-heading reveal">
+
+      <div class="section-label" style="justify-content:center">
+        OUR COLLABORATION
+      </div>
+
+      <h2 class="section-title">
+        TRUSTED BY
+        <span class="accent">OUR PARTNERS.</span>
+      </h2>
+
+      <p class="section-description" style="margin-top:20px">
+        Collaboration creates greater possibilities.
+      </p>
+
+    </div>
+
+    <div class="client-grid reveal">
+
+      <!-- TAMBAHKAN LOGO KLIEN DI BAWAH INI -->
+
+      <div class="client-logo">
+        <img src="GIIAS-logo.png" alt="Client 01">
+      </div>
+
+      <div class="client-logo">
+        <img src="ADIRA.png" alt="Client 02">
+      </div>
+
+      <div class="client-logo">
+        <img src="ASKRINDO.png" alt="Client 03">
+      </div>
+
+      <div class="client-logo">
+        <img src="ibox.png" alt="Client 04">
+      </div>
+
+      <div class="client-logo">
+        <img src="dispora.png" alt="Client 05">
+      </div>
+
+      <div class="client-logo">
+        <img src="DJARUM.png" alt="Client 06">
+      </div>
+
+      <div class="client-logo">
+        <img src="mbi.png" alt="Client 07">
+      </div>
+
+      <div class="client-logo">
+        <img src="Logo-BCA_Biru.png" alt="Client 08">
+      </div>
+
+      <div class="client-logo">
+        <img src="nestle.png" alt="Client 09">
+      </div>
+
+      <div class="client-logo">
+        <img src="kominfo.png" alt="Client 10">
+      </div>
+
+      <!-- TAMBAHKAN BLOK CLIENT BARU DI SINI -->
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process" id="process">
+
+  <div class="container">
+
+    <div class="section-label">HOW WE WORK</div>
+
+    <h2 class="section-title">
+      FROM CONCEPT
+      <span class="accent">TO CREATION.</span>
+    </h2>
+
+    <p class="section-description" style="max-width:550px;margin-top:20px">
+      Kami menerapkan proses kerja terstruktur
+      agar setiap project berjalan sesuai tujuan,
+      timeline, dan standar kualitas.
+    </p>
+
+    <div class="process-grid">
+
+      <article class="process-card reveal">
+        <span>01 / DISCOVER</span>
+        <h3>Understanding</h3>
+        <p>
+          Memahami kebutuhan klien, tujuan project,
+          target audiens, dan tantangan yang dihadapi.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span>02 / STRATEGIZE</span>
+        <h3>Planning</h3>
+        <p>
+          Menyusun konsep, strategi, timeline,
+          anggaran, kebutuhan tim, dan rencana kerja.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span>03 / CREATE</span>
+        <h3>Execution</h3>
+        <p>
+          Mengimplementasikan ide melalui
+          koordinasi, produksi, dan pengelolaan
+          project secara profesional.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span>04 / DELIVER</span>
+        <h3>Evaluation</h3>
+        <p>
+          Melakukan evaluasi dan pelaporan
+          untuk memastikan hasil sesuai
+          dengan target yang disepakati.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY IRK -->
+<section class="section why">
+
+  <div class="container why-grid">
+
+    <div class="why-image reveal"></div>
+
+    <div class="reveal">
+
+      <div class="section-label">WHY WORK WITH US</div>
+
+      <h2 class="section-title">
+        MORE THAN
+        <span class="accent">A CREATIVE</span>
+        PARTNER.
+      </h2>
+
+      <div class="why-list">
+
+        <div class="why-item">
+          <span>01</span>
+          <div>
+            <h3>Creative Thinking</h3>
+            <p>
+              Mengembangkan ide dan pendekatan
+              yang sesuai dengan kebutuhan setiap project.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <span>02</span>
+          <div>
+            <h3>Professional Management</h3>
+            <p>
+              Mengutamakan perencanaan, koordinasi,
+              manajemen sumber daya, dan ketepatan waktu.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <span>03</span>
+          <div>
+            <h3>Integrated Solution</h3>
+            <p>
+              Menghubungkan strategi, kreativitas,
+              produksi, dan pelaksanaan dalam satu proses.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <span>04</span>
+          <div>
+            <h3>Collaborative Approach</h3>
+            <p>
+              Membangun hubungan kerja yang terbuka
+              dengan klien, partner, dan seluruh tim.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+
+  <div class="container contact-grid">
+
+    <div class="contact-info reveal">
+
+      <div class="section-label">LET'S CREATE SOMETHING</div>
+
+      <h2>
+        YOUR IDEA.
+        <span class="accent">OUR</span>
+        EXPERTISE.
+      </h2>
+
+      <p>
+        Punya rencana event, brand activation,
+        creative production, atau project lainnya?
+        Mari diskusikan ide dan kebutuhan Anda
+        bersama tim Inspirasi Ruang Karya.
+      </p>
+
+      <div class="contact-detail">
+
+        <div>
+          <small>COMPANY</small>
+          <strong>PT. Inspirasi Ruang Karya</strong>
+        </div>
+
+        <div>
+          <small>BUSINESS</small>
+          <strong>Event Organizer & Creative Solution</strong>
+        </div>
+
+        <div>
+          <small>LOCATION</small>
+          <strong>RT.13/RW.5, Cilandak Tim., Ps. Minggu, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12560 </strong>
+        </div>
+
+        <div>
+          <small>EMAIL</small>
+          <strong>Inspirasiruangkarya@gmail.com</strong>
+        </div>
+
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+
+      <h3>START A PROJECT</h3>
+
+      <div class="form-group">
+        <label>YOUR NAME</label>
+        <input type="text" id="name"
+          placeholder="Nama lengkap" required>
+      </div>
+
+      <div class="form-group">
+        <label>COMPANY / BRAND</label>
+        <input type="text" id="company"
+          placeholder="Nama perusahaan">
+      </div>
+
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="email"
+          placeholder="Email aktif" required>
+      </div>
+
+      <div class="form-group">
+        <label>PROJECT CATEGORY</label>
+        <select id="category" required>
+          <option value="">Pilih kebutuhan project</option>
+          <option>Event Organizer</option>
+          <option>Brand Activation</option>
+          <option>Creative Production</option>
+          <option>Visual & Digital Creative</option>
+          <option>Documentation & Media</option>
+          <option>Other Creative Project</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>PROJECT DETAILS</label>
+        <textarea id="message"
+          placeholder="Ceritakan kebutuhan project Anda..."
+          required></textarea>
+      </div>
+
+      <button type="submit" class="btn">
+        SEND PROJECT INQUIRY ↗
+      </button>
+
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-logo"><img src="irkputih.png" alt="Logo Inspirasi Ruang Karya"></div>
+
+        <p>
+          INSPIRASI RUANG KARYA
+
+          <br><br>
+          Creative ideas. Professional execution.
+          Meaningful experiences.
+
+          <br><br>
+          Your creative partner for every possibility.
+        </p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#services">Our Expertise</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#clients">Our Clients</a>
+          <a href="#process">Our Process</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>CONNECT WITH US</h4>
+        <div class="footer-links">
+          <a href="https://wa.me/6285345674445">Contact</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.linkedin.com/in/inspirasi-cemerlang-indonesia" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.google.com/maps/search/LOKASI+SAYA+/@-6.2965856,106.815452,148m/data=!3m1!1e3?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Maps  ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> PT. INSPIRASI RUANG KARYA.</span>
+      <span>ALL RIGHTS RESERVED.</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a class="wa-float"
+   href="https://wa.me/6285345674445"
+   target="_blank"
+   rel="noopener">
+   LET'S TALK ↗
+</a>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="projectModal">
+
+  <div class="modal-content">
+
+    <button class="modal-close" id="modalClose">✕</button>
+
+    <div class="section-label">PROJECT DETAILS</div>
+
+    <h3 id="modalTitle"></h3>
+
+    <p id="modalDescription"></p>
+
+    <a href="#contact" class="btn" style="margin-top:25px">
+      DISCUSS YOUR PROJECT ↗
+    </a>
+
+  </div>
+</div>
+
+<script>
+
+/* PRELOADER */
+
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("preloader").classList.add("hide");
+  },900);
+});
+
+/* YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* HEADER */
+
+const header=document.getElementById("header");
+
+window.addEventListener("scroll",()=>{
+  header.classList.toggle("scrolled",window.scrollY>30);
+},{passive:true});
+
+/* MOBILE MENU */
+
+const menuBtn=document.getElementById("menuBtn");
+const nav=document.getElementById("nav");
+
+menuBtn.addEventListener("click",()=>{
+  nav.classList.toggle("open");
+  menuBtn.textContent=
+    nav.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    nav.classList.remove("open");
+    menuBtn.textContent="☰";
+  });
+});
+
+/* SLOW SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{
+  threshold:.12,
+  rootMargin:"0px 0px -40px 0px"
+});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+/* PORTFOLIO FILTER */
+
+const filterButtons=document.querySelectorAll(".filter-btn");
+const projects=document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    filterButtons.forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter=button.dataset.filter;
+
+    projects.forEach(project=>{
+      const show=
+        filter==="all" ||
+        project.dataset.category===filter;
+
+      project.classList.toggle("hide",!show);
+    });
+  });
+});
+
+/* PROJECT MODAL */
+
+const modal=document.getElementById("projectModal");
+
+projects.forEach(project=>{
+  project.addEventListener("click",()=>{
+    document.getElementById("modalTitle").textContent=
+      project.dataset.title;
+
+    document.getElementById("modalDescription").textContent=
+      project.dataset.description;
+
+    modal.classList.add("open");
+  });
+});
+
+document.getElementById("modalClose").addEventListener("click",()=>{
+  modal.classList.remove("open");
+});
+
+modal.addEventListener("click",e=>{
+  if(e.target===modal){
+    modal.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    modal.classList.remove("open");
+  }
+});
+
+/* CONTACT FORM - WHATSAPP */
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const name=document.getElementById("name").value.trim();
+  const company=document.getElementById("company").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const category=document.getElementById("category").value;
+  const message=document.getElementById("message").value.trim();
+
+  const text=
+`Halo PT. Inspirasi Ruang Karya,
+
+Saya ingin mendiskusikan project.
+
+Nama: ${name}
+Perusahaan: ${company}
+Email: ${email}
+Kategori: ${category}
+
+Detail Project:
+${message}
+
+Mohon informasi lebih lanjut. Terima kasih.`;
+
+  const whatsappNumber="6285345674445";
+
+  const url=
+    "https://wa.me/"+whatsappNumber+
+    "?text="+encodeURIComponent(text);
+
+  window.open(url,"_blank","noopener");
+});
+
+</script>
+
+</body>
+</html>
