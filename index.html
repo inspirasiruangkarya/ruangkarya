@@ -1384,6 +1384,62 @@ html, body, main, section, .section,
   .footer-logo img { width:140px; }
 }
 
+
+
+/* IRK VIDEO DOCUMENTATION GALLERY */
+.irk-video { padding:115px 0; background:#050505; color:#f5f5f2; }
+.video-top { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:45px; }
+.video-top h2 { font:800 clamp(42px,6vw,76px)/1.05 var(--heading); letter-spacing:-3px; margin:12px 0 18px; }
+.video-top h2 span { color:var(--accent); }
+.video-top p { color:#999; line-height:1.9; max-width:520px; }
+.video-counter { text-align:right; color:var(--accent); white-space:nowrap; }
+.video-counter strong,.video-counter small { display:block; }
+.video-counter small { color:#888; font-size:10px; letter-spacing:2px; margin-top:8px; }
+.video-filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+.video-filter { padding:11px 17px; border:1px solid #383838; background:#101010; color:#bbb; font-size:10px; letter-spacing:1px; transition:all .6s ease; }
+.video-filter:hover,.video-filter.active { background:var(--accent); color:#080808; border-color:var(--accent); }
+.video-featured { margin-bottom:55px; }
+.featured-image { position:relative; aspect-ratio:16/8; background:#171717 center/cover no-repeat; display:grid; place-items:center; overflow:hidden; }
+.featured-image:after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0009,transparent 55%); pointer-events:none; }
+.video-play,.irk-play { position:relative; z-index:2; display:grid; place-items:center; border:1px solid #ffffffaa; border-radius:50%; background:#0009; color:#fff; transition:transform .7s ease,background .7s ease,color .7s ease; }
+.video-play { width:82px; height:82px; font-size:23px; }
+.video-play:hover,.irk-play:hover { transform:scale(1.1); background:var(--accent); color:#080808; }
+.featured-label { position:absolute; z-index:2; bottom:22px; left:25px; right:25px; display:flex; justify-content:space-between; gap:15px; color:#fff; font-size:10px; letter-spacing:2px; }
+.featured-caption { display:flex; justify-content:space-between; align-items:end; gap:20px; padding:22px 0; border-bottom:1px solid #333; }
+.featured-caption small,.irk-video-info small { color:var(--accent); font-size:10px; letter-spacing:2px; }
+.featured-caption h3 { margin-top:9px; font:700 23px var(--heading); }
+.featured-caption>span { color:var(--accent); font-size:12px; }
+.irk-video-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 22px; }
+.irk-video-card { min-width:0; transition:opacity .5s ease,transform .5s ease; }
+.irk-video-card.hide { display:none; }
+.irk-video-thumb { position:relative; aspect-ratio:16/10; background:#171717 center/cover no-repeat; overflow:hidden; }
+.irk-video-thumb:after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#0006,transparent 65%); pointer-events:none; }
+.irk-play { position:absolute; z-index:2; top:50%; left:50%; width:55px; height:55px; font-size:16px; transform:translate(-50%,-50%); }
+.irk-play:hover { transform:translate(-50%,-50%) scale(1.1); }
+.video-index { position:absolute; z-index:2; top:14px; left:15px; color:white; font-size:11px; }
+.irk-video-info { padding:20px 0; }
+.irk-video-info h3 { color:#f5f5f2; font:700 19px var(--heading); margin:10px 0; }
+.irk-video-info p { color:#999; font-size:12px; line-height:1.8; }
+.irk-video-card:hover .irk-video-thumb { outline:1px solid var(--accent); outline-offset:-1px; }
+.video-cta { text-align:center; margin-top:65px; }
+.video-cta .section-label { justify-content:center; }
+.irk-video-modal { position:fixed; inset:0; z-index:5000; display:none; align-items:center; justify-content:center; padding:30px; background:#000f; }
+.irk-video-modal.active { display:flex; }
+.irk-modal-content { width:min(1100px,100%); aspect-ratio:16/9; background:#111; }
+.irk-modal-content video { display:block; width:100%; height:100%; object-fit:contain; background:#000; border:0; }
+.irk-modal-close { position:absolute; top:22px; right:28px; border:0; background:none; color:#fff; font-size:34px; line-height:1; }
+@media(max-width:850px) { .irk-video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) {
+  .irk-video { padding:80px 0; }
+  .video-top { display:block; }
+  .video-counter { text-align:left; margin-top:24px; }
+  .irk-video-grid { grid-template-columns:1fr; }
+  .featured-image { aspect-ratio:16/10; }
+  .featured-label { left:15px; right:15px; bottom:15px; font-size:8px; }
+  .video-play { width:65px; height:65px; }
+  .irk-video-modal { padding:15px; }
+}
+
 </style>
 </head>
 
@@ -1425,6 +1481,7 @@ html, body, main, section, .section,
     <a href="#about">ABOUT</a>
     <a href="#services">EXPERTISE</a>
     <a href="#portfolio">PORTFOLIO</a>
+    <a href="#video">VIDEO</a>
     <a href="#clients">CLIENTS</a>
     <a href="#contact" class="nav-contact">LET'S TALK ↗</a>
   </nav>
@@ -1844,6 +1901,100 @@ html, body, main, section, .section,
   </div>
 </section>
 
+
+
+<!-- VIDEO DOCUMENTATION GALLERY -->
+<section class="irk-video" id="video">
+  <div class="container">
+    <div class="video-top reveal">
+      <div>
+        <div class="section-label">VISUAL STORIES / IRK</div>
+        <h2>VIDEO <span>GALLERY.</span></h2>
+        <p>Explore our creative journey through moments, experiences and visual stories. Dokumentasi pilihan dari event, company profile, brand activation, dan creative production.</p>
+      </div>
+      <div class="video-counter"><strong>01 — 06</strong><small>SELECTED VIDEOS</small></div>
+    </div>
+
+    <div class="video-filters reveal" aria-label="Filter kategori video">
+      <button class="video-filter active" data-video-filter="all" type="button">ALL VIDEOS</button>
+      <button class="video-filter" data-video-filter="event" type="button">EVENT</button>
+      <button class="video-filter" data-video-filter="company" type="button">COMPANY PROFILE</button>
+      <button class="video-filter" data-video-filter="activation" type="button">ACTIVATION</button>
+      <button class="video-filter" data-video-filter="production" type="button">PRODUCTION</button>
+    </div>
+
+    <!-- Ganti videos/showreel.mp4 dan nama cover dengan aset milik IRK -->
+    <div class="video-featured reveal" data-video-category="event">
+      <div class="featured-image" style="background-image:url('Tombol\ Putih.png')">
+        <button class="video-play" type="button" aria-label="Putar video utama" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button>
+        <div class="featured-label"><span>FEATURED PROJECT</span><span>01 / SHOWREEL</span></div>
+      </div>
+      <div class="featured-caption">
+        <div><small>INSPIRASI RUANG KARYA</small><h3>OUR CREATIVE SHOWREEL</h3></div>
+        <span>2026 ↗</span>
+      </div>
+    </div>
+
+    <div class="irk-video-grid">
+      <article class="irk-video-card reveal" data-video-category="event">
+        <div class="irk-video-thumb" style="background-image:url('Tombol\ Putih.png')">
+          <button class="irk-play" type="button" aria-label="Putar Corporate Event" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button><span class="video-index">01</span>
+        </div>
+        <div class="irk-video-info"><small>EVENT DOCUMENTATION</small><h3>Corporate Event</h3><p>Capturing memorable experiences.</p></div>
+      </article>
+
+      <article class="irk-video-card reveal" data-video-category="company">
+        <div class="irk-video-thumb" style="background-image:url('Tombol\ Putih.png')">
+          <button class="irk-play" type="button" aria-label="Putar Company Profile" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button><span class="video-index">02</span>
+        </div>
+        <div class="irk-video-info"><small>COMPANY PROFILE</small><h3>Corporate Journey</h3><p>Building stories through visuals.</p></div>
+      </article>
+
+      <article class="irk-video-card reveal" data-video-category="activation">
+        <div class="irk-video-thumb" style="background-image:url('Tombol\ Putih.png')">
+          <button class="irk-play" type="button" aria-label="Putar Brand Experience" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button><span class="video-index">03</span>
+        </div>
+        <div class="irk-video-info"><small>BRAND ACTIVATION</small><h3>Brand Experience</h3><p>Creating connections with audiences.</p></div>
+      </article>
+
+      <article class="irk-video-card reveal" data-video-category="production">
+        <div class="irk-video-thumb" style="background-image:url('Tombol\ Putih.png')">
+          <button class="irk-play" type="button" aria-label="Putar Creative Production" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button><span class="video-index">04</span>
+        </div>
+        <div class="irk-video-info"><small>CREATIVE PRODUCTION</small><h3>Creative Production</h3><p>Ideas transformed into reality.</p></div>
+      </article>
+
+      <article class="irk-video-card reveal" data-video-category="event">
+        <div class="irk-video-thumb" style="background-image:url('Tombol\ Putih.png')">
+          <button class="irk-play" type="button" aria-label="Putar Event Highlights" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button><span class="video-index">05</span>
+        </div>
+        <div class="irk-video-info"><small>EVENT HIGHLIGHT</small><h3>Event Highlights</h3><p>Every moment tells a story.</p></div>
+      </article>
+
+      <article class="irk-video-card reveal" data-video-category="production">
+        <div class="irk-video-thumb" style="background-image:url('Tombol\ Putih.png')">
+          <button class="irk-play" type="button" aria-label="Putar Visual Storytelling" onclick="openIRKVideo('Coming soon template - No copyright _ Windows 10 Look Better.mp4')">▶</button><span class="video-index">06</span>
+        </div>
+        <div class="irk-video-info"><small>VIDEO PRODUCTION</small><h3>Visual Storytelling</h3><p>Creative vision in every frame.</p></div>
+      </article>
+    </div>
+
+    <div class="video-cta reveal">
+      <div class="section-label">YOUR STORY, OUR CREATION</div>
+      <h2 class="section-title">LET'S CREATE <span class="accent">TOGETHER.</span></h2>
+      <a href="#contact" class="btn" style="margin-top:30px">START YOUR PROJECT ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO PLAYER MODAL -->
+<div class="irk-video-modal" id="irkVideoModal" aria-hidden="true" role="dialog" aria-label="Pemutar video">
+  <button class="irk-modal-close" type="button" aria-label="Tutup video" onclick="closeIRKVideo()">✕</button>
+  <div class="irk-modal-content"><video id="irkVideoPlayer" controls playsinline preload="metadata" aria-label="Video Inspirasi Ruang Karya">
+    Browser Anda tidak mendukung pemutar video. Silakan gunakan browser terbaru.
+  </video></div>
+</div>
+
 <!-- CLIENTS -->
 <section class="section clients" id="clients">
 
@@ -2107,13 +2258,13 @@ html, body, main, section, .section,
       <div class="form-group">
         <label>COMPANY / BRAND</label>
         <input type="text" id="company"
-          placeholder="Nama perusahaan">
+          placeholder="PT. INSPIRASI RUANG KARYA">
       </div>
 
       <div class="form-group">
         <label>EMAIL ADDRESS</label>
         <input type="email" id="email"
-          placeholder="Email aktif" required>
+          placeholder="inspirasiruangkarya@gmail.com" required>
       </div>
 
       <div class="form-group">
@@ -2174,6 +2325,7 @@ html, body, main, section, .section,
           <a href="#about">About Us</a>
           <a href="#services">Our Expertise</a>
           <a href="#portfolio">Portfolio</a>
+          <a href="#video">Video Documentation</a>
           <a href="#clients">Our Clients</a>
           <a href="#process">Our Process</a>
         </div>
@@ -2375,6 +2527,64 @@ Mohon informasi lebih lanjut. Terima kasih.`;
 
   window.open(url,"_blank","noopener");
 });
+
+
+/* IRK VIDEO GALLERY FILTER */
+document.querySelectorAll(".video-filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".video-filter").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    const filter = button.dataset.videoFilter;
+    document.querySelectorAll(".irk-video-card").forEach(card => {
+      const show = filter === "all" || card.dataset.videoCategory === filter;
+      card.classList.toggle("hide", !show);
+    });
+    const featured = document.querySelector(".video-featured");
+    if (featured) featured.style.display = (filter === "all" || featured.dataset.videoCategory === filter) ? "block" : "none";
+  });
+});
+
+/* IRK VIDEO PLAYER - MP4 lokal */
+function openIRKVideo(videoPath) {
+  if (!videoPath || !videoPath.toLowerCase().endsWith(".mp4")) {
+    alert("Periksa alamat file MP4 pada galeri video.");
+    return;
+  }
+  const modal = document.getElementById("irkVideoModal");
+  const player = document.getElementById("irkVideoPlayer");
+  if (!modal || !player) return;
+  player.pause();
+  player.src = videoPath;
+  player.load();
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const playPromise = player.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => { /* Pengunjung dapat menekan tombol Play pada kontrol video. */ });
+  }
+}
+function closeIRKVideo() {
+  const modal = document.getElementById("irkVideoModal");
+  const player = document.getElementById("irkVideoPlayer");
+  if (!modal || !player) return;
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+const irkVideoModal = document.getElementById("irkVideoModal");
+if (irkVideoModal) {
+  irkVideoModal.addEventListener("click", event => {
+    if (event.target === irkVideoModal) closeIRKVideo();
+  });
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeIRKVideo();
+});
+
 
 </script>
 
