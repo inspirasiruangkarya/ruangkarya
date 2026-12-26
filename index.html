@@ -1440,6 +1440,318 @@ html, body, main, section, .section,
   .irk-video-modal { padding:15px; }
 }
 
+
+
+/* =========================================
+   DIGITAL TECHNOLOGY SERVICE CARD
+   Additional styling only — existing cards unchanged
+========================================= */
+
+.digital-tech-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  align-items: center;
+  gap: 27px;
+  min-height: 195px;
+  padding: 24px 30px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at right bottom, rgba(232,160,74,.07), transparent 50%),
+    linear-gradient(120deg,#101010,#151515);
+  border: 1px solid rgba(232,160,74,.65);
+}
+
+.digital-tech-card:after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -100px;
+  width: 380px;
+  height: 200px;
+  border: 1px solid rgba(232,160,74,.12);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+.digital-tech-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.digital-tech-visual {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(232,160,74,.4);
+}
+
+.digital-browser {
+  position: relative;
+  width: 125px;
+  height: 85px;
+  border: 2px solid #ddd;
+  border-radius: 7px;
+  background: #111;
+  margin-right: 10px;
+}
+
+.digital-browser-top {
+  display: flex;
+  gap: 5px;
+  padding: 6px 7px;
+  border-bottom: 1px solid #444;
+}
+
+.digital-browser-top span {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.digital-browser-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.digital-code {
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.digital-code-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.digital-code-lines span {
+  width: 32px;
+  height: 3px;
+  background: #555;
+  border-radius: 3px;
+}
+
+.digital-code-lines span:first-child {
+  width: 42px;
+  background: #888;
+}
+
+.digital-browser-stand {
+  position: absolute;
+  bottom: -12px;
+  left: 45px;
+  width: 32px;
+  height: 10px;
+  border-bottom: 2px solid #ddd;
+}
+
+.digital-browser-stand:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: -15px;
+  width: 62px;
+  border-bottom: 2px solid #ddd;
+}
+
+.digital-phone {
+  position: absolute;
+  width: 38px;
+  height: 82px;
+  right: 20px;
+  bottom: 8px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: #111;
+  padding: 8px 4px;
+}
+
+.digital-phone-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.digital-phone-logo {
+  width: 24px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.digital-phone-screen span {
+  width: 100%;
+  height: 3px;
+  background: #555;
+  border-radius: 3px;
+}
+
+.digital-phone-button {
+  width: 18px;
+  height: 12px;
+  border: 1px solid #555;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+.digital-tech-content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.digital-tech-content .service-number {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.digital-tech-content h3 {
+  font: 700 21px var(--heading);
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.digital-tech-content p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.digital-tech-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 17px;
+}
+
+.digital-tech-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-right: 1px solid #444;
+  min-width: 0;
+}
+
+.digital-tech-feature:first-child {
+  padding-left: 0;
+}
+
+.digital-tech-feature:last-child {
+  border-right: none;
+}
+
+.digital-tech-icon {
+  color: var(--accent);
+  font-size: 23px;
+  min-width: 22px;
+}
+
+.digital-tech-feature strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #eee;
+  margin-bottom: 4px;
+}
+
+.digital-tech-feature small {
+  display: block;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #999;
+}
+
+.digital-tech-link {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 2px;
+  transition: .4s ease;
+}
+
+.digital-tech-link:hover {
+  color: white;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 1000px) {
+  .digital-tech-card {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .digital-tech-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .digital-tech-feature {
+    border-right: none;
+    padding: 0;
+  }
+
+  .digital-tech-content h3 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 650px) {
+  .digital-tech-card {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 25px 20px;
+  }
+
+  .digital-tech-visual {
+    height: 145px;
+    border-right: none;
+    border-bottom: 1px solid rgba(232,160,74,.4);
+    padding-bottom: 20px;
+  }
+
+  .digital-tech-content h3 {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .digital-tech-content p {
+    font-size: 12px;
+  }
+
+  .digital-tech-features {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .digital-tech-feature {
+    border-right: none;
+  }
+
+  .digital-tech-feature strong {
+    font-size: 11px;
+  }
+
+  .digital-tech-feature small {
+    font-size: 10px;
+  }
+}
+
 </style>
 </head>
 
@@ -1719,6 +2031,83 @@ html, body, main, section, .section,
         </p>
         <a href="#contact">EXPLORE SERVICE ↗</a>
       </article>
+
+
+      <!-- 07 / DIGITAL TECHNOLOGY -->
+      <article class="service-card reveal digital-tech-card">
+
+        <!-- WEBSITE & MOBILE APP VISUAL -->
+        <div class="digital-tech-visual" aria-hidden="true">
+          <div class="digital-browser">
+            <div class="digital-browser-top">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="digital-browser-body">
+              <div class="digital-code">&lt;/&gt;</div>
+              <div class="digital-code-lines">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="digital-browser-stand"></div>
+          </div>
+
+          <div class="digital-phone">
+            <div class="digital-phone-screen">
+              <div class="digital-phone-logo"></div>
+              <span></span><span></span>
+              <div class="digital-phone-button"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIGITAL TECHNOLOGY CONTENT -->
+        <div class="digital-tech-content">
+          <span class="service-number">07 / DIGITAL TECHNOLOGY</span>
+          <h3>Web &amp; Mobile App Development</h3>
+          <p>
+            Pengembangan dan pembuatan website serta aplikasi mobile yang modern,
+            responsif, dan sesuai kebutuhan bisnis. Mulai dari website company profile,
+            landing page, sistem custom, hingga aplikasi mobile untuk Android dan iOS.
+          </p>
+
+          <div class="digital-tech-features">
+            <div class="digital-tech-feature">
+              <div class="digital-tech-icon">◎</div>
+              <div>
+                <strong>Website Development</strong>
+                <small>(Company Profile, Landing Page, E-Commerce)</small>
+              </div>
+            </div>
+
+            <div class="digital-tech-feature">
+              <div class="digital-tech-icon">▯</div>
+              <div>
+                <strong>Mobile App Development</strong>
+                <small>(Android &amp; iOS)</small>
+              </div>
+            </div>
+
+            <div class="digital-tech-feature">
+              <div class="digital-tech-icon">◇</div>
+              <div>
+                <strong>Custom System</strong>
+                <small>&amp; Web Application</small>
+              </div>
+            </div>
+
+            <div class="digital-tech-feature">
+              <div class="digital-tech-icon">♧</div>
+              <div>
+                <strong>Maintenance, Support</strong>
+                <small>&amp; Optimization</small>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="digital-tech-link">EXPLORE SERVICE ↗</a>
+        </div>
+      </article>
+
 
     </div>
   </div>
